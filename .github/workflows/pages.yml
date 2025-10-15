@@ -31,6 +31,11 @@ jobs:
 
       - name: Build
         run: npm run build
+        
+        # in .github/workflows/pages.yml, after the build step
+      - name: SPA fallback
+        run: if [ -d dist ]; then cp dist/index.html dist/404.html; fi
+
 
       # If this is a SPA (client-side routing), also ship a 404 fallback:
       - name: SPA fallback (copy index.html to 404.html)
@@ -50,3 +55,5 @@ jobs:
     steps:
       - name: Deploy
         uses: actions/deploy-pages@v4
+
+
