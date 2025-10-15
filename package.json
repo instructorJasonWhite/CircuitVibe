@@ -1,0 +1,23 @@
+{
+  "name": "spechello",
+  "version": "1.0.0",
+  "description": "A gamified learning app that helps students master basic electrical circuits by solving progressively challenging problems (DC/AC; series/parallel; resistive first, extensible to RLC). Students are given all but one or two values and must solve the rest, receiving instant, instructional feedback.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^7.1.10",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "idb": "^8.0.3"
+  }
+}

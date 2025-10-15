@@ -1,0 +1,106 @@
+Engineering Constitution — Circuit Learning App
+
+1. Vision and Product Tenets
+- Purpose: Help students master solving basic electrical circuits (DC/AC; series/parallel; resistive first, extensible to RLC) through guided, gamified practice.
+- Outcomes: Conceptual understanding, procedural fluency, and confidence. Instant feedback, explain-why, and gradual difficulty ramp.
+- Ethics: Encourage learning without dark patterns; protect student privacy; accessibility-first.
+
+2. Code Quality Principles
+- Readability and Naming: Prefer expressive, full-word identifiers; avoid 1–2 character names. Small, focused modules; clear public interfaces; domain-oriented boundaries (circuit model, solver, generator, UI, telemetry).
+- Architecture: Separate pure computation (solvers, generators) from side effects (I/O, rendering). Favor functional core, imperative shell. Use dependency injection for testability.
+- Static Analysis: Enforce lint/format rules with zero warnings allowed in CI. Type-check all code (use language-appropriate static typing). Disallow unused code and unreachable branches.
+- Documentation: Each public module exports a short docstring and examples. Update README and PUNCHLIST with every significant change.
+- Security/Privacy by Design: Minimize PII, compartmentalize secrets, follow least privilege.
+
+3. Testing Standards
+- Test Pyramid: ~70% unit, 20% integration, 10% end-to-end. Keep tests deterministic and parallelizable.
+- Coverage Floors (gates in CI):
+  - Statements 85%
+  - Branches 80%
+  - Functions 85%
+- Numerical Correctness:
+  - Use analytical references for DC series/parallel and basic AC phasor cases.
+  - Define tolerance epsilon for floating-point comparisons; never assert exact float equality.
+  - Include edge cases: zero/very large resistance, open/short circuits, invalid inputs with clear errors.
+- Property-Based Tests:
+  - Ohm’s law invariants (V = I·R), KCL/KVL conservation on randomly generated small graphs within constrained ranges.
+  - Round-trip checks (forward solve vs. masked-parameter back-solve).
+- Scenario Fixtures:
+  - Curated problem sets for lessons; goldens for feedback text and hinting.
+- Test Hygiene:
+  - No network/filesystem in unit tests; use fakes. Seed randomness.
+  - Quarantine and deflake policy within 48 hours. Tests must complete in CI < 10 minutes.
+
+4. User Experience Consistency
+- Design System:
+  - Tokens for color, spacing, typography, elevation; single source of truth. Light/dark themes.
+  - Components: buttons, inputs, cards, toasts, progress, modals, tabs—all standardized.
+- Interaction Patterns:
+  - Consistent navigation; clear primary actions; undo where feasible.
+  - Immediate, specific feedback on answers with “why” explanations and links to concept reviews.
+- Accessibility:
+  - WCAG 2.2 AA: color contrast, focus order, keyboard-only nav, screen reader labels, reduced motion.
+  - Math/notation accessible (ARIA, MathML or appropriate alt text for equations/diagrams).
+- Internationalization:
+  - All user-visible strings externalized. Support RTL and pluralization forms.
+
+5. Performance Requirements
+- Web (if applicable):
+  - First Meaningful Paint < 1.5s on median hardware; Time to Interactive < 3s.
+  - Lighthouse Performance ≥ 90 on lesson and solve pages.
+  - Initial JS budget ≤ 200KB gzipped; code-split solvers/visualization; lazy-load heavy libs.
+  - 60 fps animations; input-to-response latency < 50ms for local interactions.
+- Backend (if applicable):
+  - P95 API latency < 300ms; P99 < 1s; 99.9% uptime monthly.
+  - Idempotent APIs for submission; rate limits to protect service.
+- Memory/CPU:
+  - No unbounded growth; explicit cancellation/debouncing for UI solves; worker offloading for heavy math.
+
+6. Domain Modeling and Numerical Integrity
+- Units: Store and display units explicitly; do not mix implied units. Centralize unit conversions.
+- Tolerances: Define and reuse a single epsilon per domain context. Prefer relative error checks when magnitudes vary.
+- Determinism: Solvers must be pure and deterministic for identical inputs; randomization lives only in the generator layer with explicit seeds.
+- Error Handling: Distinguish validation errors (student inputs) from system errors. Provide actionable messages.
+- Extensibility: Design for adding capacitors/inductors later (phasors/complex numbers) without breaking DC APIs.
+
+7. Gamification and Pedagogical Guardrails
+- Mastery Paths: Progression based on demonstrated competence, not time; spaced repetition for weak topics.
+- Hinting: Graduated hints; penalize score minimally for hint usage; always teach the method.
+- Difficulty Tuning: Adaptive problem generator targets ~70–85% success on first attempt.
+- Motivation: Achievements, streaks, levels; strictly no loot boxes or coercive timers.
+- Fairness: Ensure problems are solvable with given data; validate generator outputs before surfacing.
+
+8. Observability and Telemetry
+- Metrics: Attempt rate, accuracy, time-to-solve, hint usage, retention, DAU/WAU/MAU.
+- Tracing/Logging: Structured logs; trace key flows (generate → attempt → feedback → mastery update).
+- Privacy: Aggregate by default; opt-in for detailed study data with consent; adhere to FERPA/GDPR where applicable.
+- Alerts/SLOs: Page on sustained SLO breaches; visible dashboards for team.
+
+9. Delivery, CI/CD, and Branch Policy
+- Trunk-based development with short-lived branches. Required reviews from domain and QA.
+- Pre-commit hooks: format, lint, type-check, unit tests fast subset.
+- CI gates: full test suite, coverage thresholds, bundle size budgets.
+- Feature flags for risky changes; migrations are forward-only where possible.
+- Rollback/canary plan for releases.
+
+10. Definition of Done (each change)
+- Meets acceptance criteria; passes all tests/lints; docs updated (README, module docs).
+- Telemetry added/updated; UX review passed; accessibility checks done for UI changes.
+- PUNCHLIST updated to reflect completion and next steps.
+
+11. Acceptance Criteria Template (example: DC series resistive solver)
+- Functional:
+  - Given N resistors in series and any two of {V, I, R_total}, compute the remaining values with tolerance ≤ epsilon.
+  - Show stepwise reasoning and unit labels; support masking one or two values.
+  - Validate inputs and surface helpful errors for impossible configurations.
+- Nonfunctional:
+  - Unit tests covering edge cases and random property checks.
+  - Compute in < 5ms for N ≤ 20 on median hardware; zero allocations in hot loop.
+  - A11y labels for all interactive elements; keyboard flow verified.
+
+12. Standards and References
+- Coding style: project-specific linters/formatters; prefer clear over clever.
+- Math references: Ohm’s law, Kirchhoff’s laws, basic circuit analysis textbooks; IEEE floating-point best practices.
+- Security: OWASP ASVS; data privacy regulations as applicable.
+
+— This constitution governs decisions. When in doubt, choose the option that best improves student learning outcomes while protecting privacy and ensuring maintainability.

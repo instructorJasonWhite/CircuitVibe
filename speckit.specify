@@ -1,0 +1,116 @@
+Product Specification — Circuit Learning Game
+
+1. Scope and Learning Objectives
+- Goal: Enable students to practice and master solving simple electronic circuits using algebraic methods.
+- Topics:
+  - DC resistive: series and parallel
+  - AC resistive: series and parallel (steady-state sinusoidal)
+  - RC: steady-state AC impedance; optional time-domain step response via closed-form exponentials
+  - RL: steady-state AC impedance; optional time-domain step response via closed-form exponentials
+  - RLC: steady-state AC impedance (series and parallel)
+- Constraints: No calculus steps in the UI/solutions; use algebra, basic trigonometry, and complex-number phasors for AC. For transients (RC/RL), use provided closed-form formulas; no differential equation derivations in-app.
+
+2. Domain Model
+- Quantities: voltage V (volts), current I (amperes), resistance R (ohms), capacitance C (farads), inductance L (henries), frequency f (hertz), angular frequency ω = 2πf (rad/s), time t (seconds), impedance Z (ohms, complex), phase φ (degrees).
+- Units: Always display and require units. Provide unit hints and auto-labels. Centralize conversions (e.g., kΩ, μF, mH).
+- Epsilon (tolerances): default absolute tolerance 1e-3 for normalized units; allow relative tolerance 0.5% for magnitudes; phase tolerance ±1°.
+
+3. Problem Types and Algebraic Methods
+3.1 DC Resistive — Series
+- Given any two of {V_total, I, R_total}, solve the third.
+- Compute R_total = Σ R_i; I = V_total / R_total; V_i = I · R_i.
+- Mask patterns: one or two unknowns among {V_total, I, R_total, any V_i, any R_i} with solvability guarantee.
+
+3.2 DC Resistive — Parallel
+- Compute R_total = 1 / Σ (1/R_i); I_total = V / R_total; branch currents I_i = V / R_i.
+- Mask patterns: unknown among {V, I_total, R_total, any I_i, any R_i} with solvability guarantee.
+
+3.3 AC Resistive — Series and Parallel (steady-state)
+- Use phasors: Z_R = R (real). Series: Z_total = Σ Z_i; Parallel: 1/Z_total = Σ (1/Z_i).
+- Compute I = V / Z_total; V_i = I · Z_i (series) or I_i = V / Z_i (parallel). Report magnitudes and phase; also show real-imag form if requested.
+
+3.4 RC and RL — Steady-State AC (impedances)
+- Z_C = 1/(jωC), Z_L = jωL. Combine with series/parallel algebra.
+- Compute magnitudes and phases as in 3.3.
+
+3.5 RC and RL — Time-Domain Step Response (optional mode)
+- RC: v_c(t) = V_final + (V_initial − V_final)·e^(−t/(R_eq C)). i(t) = (V/R_eq)·e^(−t/(R_eq C) for charge from 0.
+- RL: i_L(t) = I_final + (I_initial − I_final)·e^(−t·R_eq/L). v_L(t) = L·di/dt not presented; only algebraic substitution of closed forms for i(t) and v_R(t)=i(t)R.
+- UI restricts to algebraic substitution: given t, compute value. No calculus required; derivation hidden.
+
+3.6 RLC — Steady-State AC (series and parallel)
+- Z_R = R, Z_L = jωL, Z_C = 1/(jωC). Combine via series/parallel algebra.
+- Compute resonance/quality factor informationally; keep tasks to computing currents/voltages given two of {V, I, Z_total} or component values.
+
+4. Problem Generation
+- Difficulty tiers:
+  - Beginner: 2–3 components; integers; DC or single-frequency AC; simple ratios; unit-friendly numbers.
+  - Intermediate: 3–5 components; mixed values; moderate decimals; RC/RL AC; introduce phase.
+  - Advanced: 4–6 components; RLC combinations; off-nominal frequencies; require magnitude/phase.
+- Parameter ranges:
+  - R: 10Ω–100kΩ; C: 1nF–100μF; L: 10μH–1H; V: 1V–48V; f: 50–10k Hz (expandable).
+- Generation algorithm:
+  1) Sample topology by tier and topic.
+  2) Sample component values from tiered ranges (snap to nice values).
+  3) Choose masked variables (1–2) ensuring solvability.
+  4) Solve canonically; reject ill-conditioned cases (near singular admittances, extreme ratios).
+  5) Round for display; record exact values for grading; compute acceptable answer bands using epsilon.
+- Determinism: seedable RNG for reproducibility; include problem UID and seed.
+
+5. Solvers (Algebraic/Pure)
+- Implement pure functions per topic:
+  - dcSeriesSolve(inputs), dcParallelSolve(inputs)
+  - acImpedanceSolve(topology, components, frequency)
+  - timeDomainRC_RL_Substitute(inputs) for step response queries
+- Use complex arithmetic for AC with stable operations; avoid catastrophic cancellation; normalize phase to (−180°, 180°].
+- Validation: check nonzero denominators, nonnegative component values, valid frequency/time domains.
+
+6. Grading and Tolerances
+- Numeric grading: accept if |answer − truth| ≤ max(epsilon_abs, epsilon_rel·|truth|). For phase, use wrapped difference.
+- Multi-part answers: all parts required; partial credit shown in UI with per-part hints.
+- Units: require correct unit; allow scale prefixes; auto-normalize.
+
+7. UI/UX
+- Modes: Practice, Quiz, Mastery Challenge.
+- Flow: Select topic → Problem displayed with diagram and given values → Student enters unknown(s) → Submit → Immediate feedback with steps and “why”.
+- Steps: Show series/parallel reductions, Ohm’s law, impedance algebra, and simple trig conversions. For time-domain, show substitution into closed-form.
+- Diagramming: Simplified schematics with labeled components; optional phasor mini-visuals for AC.
+- Accessibility: Keyboard-first, SR labels, color contrast; number inputs with unit selectors.
+
+8. Gamification
+- Mastery XP per correct solution; streaks for consecutive solves; badges for milestones.
+- Adaptive difficulty nudges based on correctness and time-to-solve.
+- Hints reduce score slightly; reveal solution ends attempt with learning note.
+
+9. Telemetry and Privacy
+- Track: attempts, correctness, time, hint usage, topic progression. Aggregate by default; no PII stored.
+- Export anonymized learning data for analysis with consent.
+
+10. Performance Targets
+- Local interactions < 50ms; problem solve/re-render < 100ms; animations 60 fps.
+- Initial bundle budget ≤ 200KB gzipped; lazy-load diagramming and complex math utilities.
+
+11. Acceptance Criteria (per topic)
+- DC Series:
+  - Given N (≤ 5) resistors, any two of {V_total, I, R_total}, compute remaining values; verify steps and units; error ≤ epsilon.
+- DC Parallel:
+  - Given N (≤ 5) resistors, V and any one of {I_total, R_total}, compute remaining values; verify kCL distribution; error ≤ epsilon.
+- AC Resistive:
+  - Given series/parallel R networks at frequency f, compute Z_total, I, and any masked V_i or I_i; report magnitude/phase and rectangular forms; phase within ±1°.
+- RC/RL AC:
+  - Given R with C or L networks at f, compute Z_total and requested magnitudes/phases; show phasor algebra.
+- RC/RL Step Response (optional mode):
+  - Given R, C/L, initial/final conditions, and time t, compute requested value using closed-form; verify bounds as t→0 and t→∞.
+- RLC AC:
+  - Given series/parallel combinations at f, compute Z_total and requested values; flag near-resonance cases with guidance.
+
+12. Out of Scope (v1)
+- Non-sinusoidal sources, non-linear components, mutual inductance, detailed transient derivations, noise/thermal effects.
+
+13. Release Plan
+- Milestone 1: DC series/parallel practice with scoring and hints.
+- Milestone 2: AC resistive practice with phasors.
+- Milestone 3: RC/RL AC; optional RC/RL step-response.
+- Milestone 4: RLC AC and expanded gamification.
+
+— This spec complements `speckit.constitution` and guides implementation, testing, and UX.

@@ -1,0 +1,47 @@
+# Node
+node_modules/
+.npmrc
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Build output
+/dist/
+/build/
+/.cache/
+/.parcel-cache/
+/.turbo/
+coverage/
+.nyc_output/
+.eslintcache
+
+# Environment
+.env
+.env*.local
+*.local
+
+# Editors/IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Framework/platform
+.next/
+.vercel/
+.netlify/
+.svelte-kit/
+
+# Project artifacts
+SpecHello_*.zip
+
+# Service workers and maps generated during build
+sw*.map
+
+# Misc
+.pnp
+.pnp.js

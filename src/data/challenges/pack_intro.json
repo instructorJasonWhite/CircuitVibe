@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "packId": "intro",
+  "title": "Introduction to Circuit Solving",
+  "description": "Simple DC circuits to get you started",
+  "challenges": [
+    {
+      "id": "intro-001",
+      "topic": "dc_series",
+      "title": "Find current in a simple series circuit",
+      "difficulty": "beginner",
+      "given": {
+        "V_total": { "value": 12, "unit": "V" },
+        "resistances": [
+          { "value": 100, "unit": "ohm" },
+          { "value": 200, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I"],
+      "correctAnswers": {
+        "I": { "value": 0.04, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "In a series circuit, the same current flows through all components.",
+        "First, find the total resistance: R_total = R1 + R2",
+        "Then use Ohm's law: I = V_total / R_total"
+      ]
+    },
+    {
+      "id": "intro-002",
+      "topic": "dc_parallel",
+      "title": "Find total current in a parallel circuit",
+      "difficulty": "beginner",
+      "given": {
+        "V": { "value": 10, "unit": "V" },
+        "resistances": [
+          { "value": 100, "unit": "ohm" },
+          { "value": 100, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 0.2, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "In a parallel circuit, voltage is the same across all branches.",
+        "Find the current in each branch: I = V / R",
+        "Total current is the sum of branch currents"
+      ]
+    }
+  ]
+}
+

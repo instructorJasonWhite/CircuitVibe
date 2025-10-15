@@ -1,0 +1,750 @@
+{
+  "schemaVersion": 1,
+  "packId": "dc_circuits",
+  "title": "DC Circuit Practice",
+  "description": "Series and parallel resistive circuits",
+  "challenges": [
+    {
+      "id": "dc-s-001",
+      "topic": "dc_series",
+      "title": "Three resistors in series",
+      "difficulty": "intermediate",
+      "given": {
+        "V_total": { "value": 24, "unit": "V" },
+        "resistances": [
+          { "value": 10, "unit": "ohm" },
+          { "value": 20, "unit": "ohm" },
+          { "value": 30, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I", "V_1", "V_2"],
+      "correctAnswers": {
+        "I": { "value": 0.4, "unit": "A", "type": "scalar" },
+        "V_1": { "value": 4, "unit": "V", "type": "scalar" },
+        "V_2": { "value": 8, "unit": "V", "type": "scalar" }
+      },
+      "hints": [
+        "Calculate total resistance first",
+        "Use Ohm's law to find current",
+        "Voltage across each resistor: V = I × R"
+      ]
+    },
+    {
+      "id": "dc-p-001",
+      "topic": "dc_parallel",
+      "title": "Unequal parallel resistors",
+      "difficulty": "intermediate",
+      "given": {
+        "V": { "value": 12, "unit": "V" },
+        "resistances": [
+          { "value": 100, "unit": "ohm" },
+          { "value": 200, "unit": "ohm" },
+          { "value": 300, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total", "I_1", "I_2"],
+      "correctAnswers": {
+        "I_total": { "value": 0.22, "unit": "A", "type": "scalar" },
+        "I_1": { "value": 0.12, "unit": "A", "type": "scalar" },
+        "I_2": { "value": 0.06, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "Find equivalent resistance using 1/R_total = 1/R1 + 1/R2 + 1/R3",
+        "Each branch current: I_i = V / R_i",
+        "Total current is the sum of all branch currents"
+      ]
+    },
+    {
+      "id": "dc-s-002",
+      "topic": "dc_series",
+      "title": "Find voltage given current",
+      "difficulty": "beginner",
+      "given": {
+        "I": { "value": 0.05, "unit": "A" },
+        "resistances": [
+          { "value": 150, "unit": "ohm" },
+          { "value": 250, "unit": "ohm" }
+        ]
+      },
+      "masked": ["V_total"],
+      "correctAnswers": {
+        "V_total": { "value": 20, "unit": "V", "type": "scalar" }
+      },
+      "hints": [
+        "Add resistances to find R_total",
+        "Apply Ohm's law: V = I × R_total"
+      ]
+    },
+    {
+      "id": "dc-s-003",
+      "topic": "dc_series",
+      "title": "Two equal resistors",
+      "difficulty": "beginner",
+      "given": {
+        "V_total": { "value": 12, "unit": "V" },
+        "resistances": [
+          { "value": 100, "unit": "ohm" },
+          { "value": 100, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I"],
+      "correctAnswers": {
+        "I": { "value": 0.06, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "Equal resistors: R_total = 2 × 100 = 200 Ω",
+        "Current: I = V / R_total = 12 / 200"
+      ]
+    },
+    {
+      "id": "dc-s-004",
+      "topic": "dc_series",
+      "title": "Four resistors in series",
+      "difficulty": "intermediate",
+      "given": {
+        "V_total": { "value": 48, "unit": "V" },
+        "resistances": [
+          { "value": 10, "unit": "ohm" },
+          { "value": 15, "unit": "ohm" },
+          { "value": 20, "unit": "ohm" },
+          { "value": 25, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I"],
+      "correctAnswers": {
+        "I": { "value": 0.686, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "Add all four resistances",
+        "R_total = R1 + R2 + R3 + R4 = 10 + 15 + 20 + 25 = 70 Ω",
+        "Current: I = V / R_total = 48 / 70 ≈ 0.686 A"
+      ]
+    },
+    {
+      "id": "dc-s-005",
+      "topic": "dc_series",
+      "title": "Low voltage series",
+      "difficulty": "beginner",
+      "given": {
+        "V_total": { "value": 5, "unit": "V" },
+        "resistances": [
+          { "value": 220, "unit": "ohm" },
+          { "value": 330, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I"],
+      "correctAnswers": {
+        "I": { "value": 0.00909, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "R_total = R1 + R2 = 220 + 330 = 550 Ω",
+        "Current: I = V / R_total = 5 / 550 ≈ 0.00909 A (9.09 mA)"
+      ]
+    },
+    {
+      "id": "dc-s-006",
+      "topic": "dc_series",
+      "title": "High current circuit",
+      "difficulty": "intermediate",
+      "given": {
+        "I": { "value": 2.5, "unit": "A" },
+        "resistances": [
+          { "value": 4, "unit": "ohm" },
+          { "value": 6, "unit": "ohm" }
+        ]
+      },
+      "masked": ["V_total"],
+      "correctAnswers": {
+        "V_total": { "value": 25, "unit": "V", "type": "scalar" }
+      },
+      "hints": [
+        "R_total = R1 + R2 = 4 + 6 = 10 Ω",
+        "Voltage: V = I × R_total = 2.5 × 10 = 25 V"
+      ]
+    },
+    {
+      "id": "dc-s-007",
+      "topic": "dc_series",
+      "title": "Standard resistor values",
+      "difficulty": "beginner",
+      "given": {
+        "V_total": { "value": 9, "unit": "V" },
+        "resistances": [
+          { "value": 470, "unit": "ohm" },
+          { "value": 680, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I"],
+      "correctAnswers": {
+        "I": { "value": 0.00783, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "R_total = R1 + R2 = 470 + 680 = 1150 Ω",
+        "Current: I = V / R_total = 9 / 1150 ≈ 7.83 mA"
+      ]
+    },
+    {
+      "id": "dc-s-008",
+      "topic": "dc_series",
+      "title": "Voltage divider basics",
+      "difficulty": "intermediate",
+      "given": {
+        "V_total": { "value": 15, "unit": "V" },
+        "resistances": [
+          { "value": 1000, "unit": "ohm" },
+          { "value": 2000, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I"],
+      "correctAnswers": {
+        "I": { "value": 0.005, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "Total resistance: R_total = R1 + R2 = 1000 + 2000 = 3000 Ω = 3 kΩ",
+        "Current: I = V / R_total = 15 / 3000 = 0.005 A = 5 mA"
+      ]
+    },
+    {
+      "id": "dc-s-009",
+      "topic": "dc_series",
+      "title": "Small resistances",
+      "difficulty": "beginner",
+      "given": {
+        "V_total": { "value": 3, "unit": "V" },
+        "resistances": [
+          { "value": 1, "unit": "ohm" },
+          { "value": 2, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I"],
+      "correctAnswers": {
+        "I": { "value": 1.0, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "R_total = R1 + R2 = 1 + 2 = 3 Ω",
+        "Current: I = V / R_total = 3 / 3 = 1 A"
+      ]
+    },
+    {
+      "id": "dc-s-010",
+      "topic": "dc_series",
+      "title": "LED current limiting",
+      "difficulty": "intermediate",
+      "given": {
+        "I": { "value": 0.02, "unit": "A" },
+        "resistances": [
+          { "value": 150, "unit": "ohm" }
+        ]
+      },
+      "masked": ["V_total"],
+      "correctAnswers": {
+        "V_total": { "value": 3, "unit": "V", "type": "scalar" }
+      },
+      "hints": [
+        "Only one resistor: R_total = 150 Ω",
+        "V = I × R = 0.02 × 150 = 3 V"
+      ]
+    },
+    {
+      "id": "dc-s-011",
+      "topic": "dc_series",
+      "title": "Power supply test",
+      "difficulty": "beginner",
+      "given": {
+        "V_total": { "value": 24, "unit": "V" },
+        "resistances": [
+          { "value": 120, "unit": "ohm" },
+          { "value": 80, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I"],
+      "correctAnswers": {
+        "I": { "value": 0.12, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "Total resistance: R_total = R1 + R2 = 120 + 80 = 200 Ω",
+        "Current: I = V / R_total = 24 / 200 = 0.12 A"
+      ]
+    },
+    {
+      "id": "dc-s-012",
+      "topic": "dc_series",
+      "title": "Three different values",
+      "difficulty": "intermediate",
+      "given": {
+        "V_total": { "value": 36, "unit": "V" },
+        "resistances": [
+          { "value": 200, "unit": "ohm" },
+          { "value": 500, "unit": "ohm" },
+          { "value": 300, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I"],
+      "correctAnswers": {
+        "I": { "value": 0.036, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "R_total = R1 + R2 + R3 = 200 + 500 + 300 = 1000 Ω = 1 kΩ",
+        "Current: I = V / R_total = 36 / 1000 = 0.036 A = 36 mA"
+      ]
+    },
+    {
+      "id": "dc-s-013",
+      "topic": "dc_series",
+      "title": "High resistance circuit",
+      "difficulty": "intermediate",
+      "given": {
+        "V_total": { "value": 120, "unit": "V" },
+        "resistances": [
+          { "value": 10000, "unit": "ohm" },
+          { "value": 20000, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I"],
+      "correctAnswers": {
+        "I": { "value": 0.004, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "R_total = R1 + R2 = 10k + 20k = 30 kΩ = 30000 Ω",
+        "Current: I = V / R_total = 120 / 30000 = 0.004 A = 4 mA"
+      ]
+    },
+    {
+      "id": "dc-s-014",
+      "topic": "dc_series",
+      "title": "Battery voltage test",
+      "difficulty": "beginner",
+      "given": {
+        "I": { "value": 0.15, "unit": "A" },
+        "resistances": [
+          { "value": 30, "unit": "ohm" },
+          { "value": 50, "unit": "ohm" }
+        ]
+      },
+      "masked": ["V_total"],
+      "correctAnswers": {
+        "V_total": { "value": 12, "unit": "V", "type": "scalar" }
+      },
+      "hints": [
+        "R_total = R1 + R2 = 30 + 50 = 80 Ω",
+        "Voltage: V = I × R_total = 0.15 × 80 = 12 V"
+      ]
+    },
+    {
+      "id": "dc-s-015",
+      "topic": "dc_series",
+      "title": "Multiple equal resistors",
+      "difficulty": "intermediate",
+      "given": {
+        "V_total": { "value": 18, "unit": "V" },
+        "resistances": [
+          { "value": 150, "unit": "ohm" },
+          { "value": 150, "unit": "ohm" },
+          { "value": 150, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I"],
+      "correctAnswers": {
+        "I": { "value": 0.04, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "Three equal resistors: R_total = 3 × 150 = 450 Ω",
+        "Current: I = V / R_total = 18 / 450 = 0.04 A = 40 mA"
+      ]
+    },
+    {
+      "id": "dc-s-016",
+      "topic": "dc_series",
+      "title": "Automotive circuit",
+      "difficulty": "beginner",
+      "given": {
+        "V_total": { "value": 13.8, "unit": "V" },
+        "resistances": [
+          { "value": 5, "unit": "ohm" },
+          { "value": 8, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I"],
+      "correctAnswers": {
+        "I": { "value": 1.062, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "R_total = R1 + R2 = 5 + 8 = 13 Ω",
+        "Current: I = V / R_total = 13.8 / 13 ≈ 1.062 A"
+      ]
+    },
+    {
+      "id": "dc-s-017",
+      "topic": "dc_series",
+      "title": "Five resistors series",
+      "difficulty": "advanced",
+      "given": {
+        "V_total": { "value": 50, "unit": "V" },
+        "resistances": [
+          { "value": 10, "unit": "ohm" },
+          { "value": 20, "unit": "ohm" },
+          { "value": 30, "unit": "ohm" },
+          { "value": 40, "unit": "ohm" },
+          { "value": 50, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I"],
+      "correctAnswers": {
+        "I": { "value": 0.333, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "Add all five: R_total = 10 + 20 + 30 + 40 + 50 = 150 Ω",
+        "Current: I = V / R_total = 50 / 150 ≈ 0.333 A"
+      ]
+    },
+    {
+      "id": "dc-s-018",
+      "topic": "dc_series",
+      "title": "Current from voltage drop",
+      "difficulty": "intermediate",
+      "given": {
+        "I": { "value": 0.075, "unit": "A" },
+        "resistances": [
+          { "value": 100, "unit": "ohm" },
+          { "value": 180, "unit": "ohm" },
+          { "value": 120, "unit": "ohm" }
+        ]
+      },
+      "masked": ["V_total"],
+      "correctAnswers": {
+        "V_total": { "value": 30, "unit": "V", "type": "scalar" }
+      },
+      "hints": [
+        "R_total = R1 + R2 + R3 = 100 + 180 + 120 = 400 Ω",
+        "Voltage: V = I × R_total = 0.075 × 400 = 30 V"
+      ]
+    },
+    {
+      "id": "dc-p-002",
+      "topic": "dc_parallel",
+      "title": "Two equal parallel resistors",
+      "difficulty": "beginner",
+      "given": {
+        "V": { "value": 12, "unit": "V" },
+        "resistances": [
+          { "value": 100, "unit": "ohm" },
+          { "value": 100, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 0.24, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "For two equal resistors in parallel: R_eq = R/2 = 50 Ω",
+        "Total current: I_total = V / R_eq = 12 / 50 = 0.24 A"
+      ]
+    },
+    {
+      "id": "dc-p-003",
+      "topic": "dc_parallel",
+      "title": "Two resistors parallel",
+      "difficulty": "beginner",
+      "given": {
+        "V": { "value": 24, "unit": "V" },
+        "resistances": [
+          { "value": 60, "unit": "ohm" },
+          { "value": 40, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 1.0, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "1/R_eq = 1/60 + 1/40 = 5/120 = 1/24",
+        "R_eq = 24 Ω, Total current: I_total = V / R_eq = 24/24 = 1 A"
+      ]
+    },
+    {
+      "id": "dc-p-004",
+      "topic": "dc_parallel",
+      "title": "Four resistors parallel",
+      "difficulty": "intermediate",
+      "given": {
+        "V": { "value": 10, "unit": "V" },
+        "resistances": [
+          { "value": 100, "unit": "ohm" },
+          { "value": 200, "unit": "ohm" },
+          { "value": 300, "unit": "ohm" },
+          { "value": 600, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 0.217, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "1/R_eq = 1/100 + 1/200 + 1/300 + 1/600",
+        "Calculate each: 0.01 + 0.005 + 0.00333 + 0.00167",
+        "R_eq ≈ 46.15 Ω, I = 10/46.15"
+      ]
+    },
+    {
+      "id": "dc-p-005",
+      "topic": "dc_parallel",
+      "title": "High voltage parallel",
+      "difficulty": "intermediate",
+      "given": {
+        "V": { "value": 120, "unit": "V" },
+        "resistances": [
+          { "value": 1000, "unit": "ohm" },
+          { "value": 2000, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 0.18, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "1/R_eq = 1/1000 + 1/2000 = 3/2000",
+        "R_eq = 666.67 Ω, I = 120/666.67 ≈ 0.18 A"
+      ]
+    },
+    {
+      "id": "dc-p-006",
+      "topic": "dc_parallel",
+      "title": "Low resistance parallel",
+      "difficulty": "beginner",
+      "given": {
+        "V": { "value": 5, "unit": "V" },
+        "resistances": [
+          { "value": 10, "unit": "ohm" },
+          { "value": 15, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 0.833, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "1/R_eq = 1/10 + 1/15 = 5/30 = 1/6",
+        "R_eq = 6 Ω, I = 5/6 ≈ 0.833 A"
+      ]
+    },
+    {
+      "id": "dc-p-007",
+      "topic": "dc_parallel",
+      "title": "Standard values parallel",
+      "difficulty": "intermediate",
+      "given": {
+        "V": { "value": 9, "unit": "V" },
+        "resistances": [
+          { "value": 470, "unit": "ohm" },
+          { "value": 680, "unit": "ohm" },
+          { "value": 1000, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 0.0455, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "1/R_eq = 1/470 + 1/680 + 1/1000",
+        "R_eq ≈ 197.7 Ω, I = 9/197.7 ≈ 0.0455 A"
+      ]
+    },
+    {
+      "id": "dc-p-008",
+      "topic": "dc_parallel",
+      "title": "Battery load test",
+      "difficulty": "beginner",
+      "given": {
+        "V": { "value": 1.5, "unit": "V" },
+        "resistances": [
+          { "value": 5, "unit": "ohm" },
+          { "value": 10, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 0.45, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "1/R_eq = 1/5 + 1/10 = 3/10",
+        "R_eq = 3.33 Ω, I = 1.5/3.33 ≈ 0.45 A"
+      ]
+    },
+    {
+      "id": "dc-p-009",
+      "topic": "dc_parallel",
+      "title": "Power distribution",
+      "difficulty": "intermediate",
+      "given": {
+        "V": { "value": 48, "unit": "V" },
+        "resistances": [
+          { "value": 120, "unit": "ohm" },
+          { "value": 240, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 0.6, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "1/R_eq = 1/120 + 1/240 = 3/240 = 1/80",
+        "R_eq = 80 Ω, I = 48/80 = 0.6 A"
+      ]
+    },
+    {
+      "id": "dc-p-010",
+      "topic": "dc_parallel",
+      "title": "Three equal resistors",
+      "difficulty": "beginner",
+      "given": {
+        "V": { "value": 6, "unit": "V" },
+        "resistances": [
+          { "value": 30, "unit": "ohm" },
+          { "value": 30, "unit": "ohm" },
+          { "value": 30, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 0.6, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "Three equal resistors: R_eq = R/3 = 30/3 = 10 Ω",
+        "I_total = 6/10 = 0.6 A"
+      ]
+    },
+    {
+      "id": "dc-p-011",
+      "topic": "dc_parallel",
+      "title": "Automotive headlights",
+      "difficulty": "intermediate",
+      "given": {
+        "V": { "value": 13.8, "unit": "V" },
+        "resistances": [
+          { "value": 8, "unit": "ohm" },
+          { "value": 8, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 3.45, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "Two equal 8Ω resistors: R_eq = 4 Ω",
+        "I_total = 13.8/4 = 3.45 A"
+      ]
+    },
+    {
+      "id": "dc-p-012",
+      "topic": "dc_parallel",
+      "title": "High current loads",
+      "difficulty": "advanced",
+      "given": {
+        "V": { "value": 24, "unit": "V" },
+        "resistances": [
+          { "value": 6, "unit": "ohm" },
+          { "value": 8, "unit": "ohm" },
+          { "value": 12, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 8.67, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "1/R_eq = 1/6 + 1/8 + 1/12 = (4+3+2)/24 = 9/24",
+        "R_eq = 24/9 = 2.67 Ω, I = 24/2.67 ≈ 9 A"
+      ]
+    },
+    {
+      "id": "dc-p-013",
+      "topic": "dc_parallel",
+      "title": "Mixed standard values",
+      "difficulty": "intermediate",
+      "given": {
+        "V": { "value": 15, "unit": "V" },
+        "resistances": [
+          { "value": 220, "unit": "ohm" },
+          { "value": 330, "unit": "ohm" },
+          { "value": 470, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 0.166, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "1/R_eq = 1/220 + 1/330 + 1/470",
+        "R_eq ≈ 90.5 Ω, I = 15/90.5 ≈ 0.166 A"
+      ]
+    },
+    {
+      "id": "dc-p-014",
+      "topic": "dc_parallel",
+      "title": "Five resistors parallel",
+      "difficulty": "advanced",
+      "given": {
+        "V": { "value": 12, "unit": "V" },
+        "resistances": [
+          { "value": 100, "unit": "ohm" },
+          { "value": 150, "unit": "ohm" },
+          { "value": 200, "unit": "ohm" },
+          { "value": 300, "unit": "ohm" },
+          { "value": 600, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 0.356, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "1/R_eq = 1/100 + 1/150 + 1/200 + 1/300 + 1/600",
+        "Add carefully: R_eq ≈ 33.7 Ω",
+        "I_total = 12/33.7 ≈ 0.356 A"
+      ]
+    },
+    {
+      "id": "dc-p-015",
+      "topic": "dc_parallel",
+      "title": "Precision parallel",
+      "difficulty": "intermediate",
+      "given": {
+        "V": { "value": 10, "unit": "V" },
+        "resistances": [
+          { "value": 1000, "unit": "ohm" },
+          { "value": 1500, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 0.0167, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "1/R_eq = 1/1000 + 1/1500 = 5/3000 = 1/600",
+        "R_eq = 600 Ω, I = 10/600 ≈ 0.0167 A"
+      ]
+    },
+    {
+      "id": "dc-p-016",
+      "topic": "dc_parallel",
+      "title": "High power parallel",
+      "difficulty": "beginner",
+      "given": {
+        "V": { "value": 36, "unit": "V" },
+        "resistances": [
+          { "value": 18, "unit": "ohm" },
+          { "value": 36, "unit": "ohm" }
+        ]
+      },
+      "masked": ["I_total"],
+      "correctAnswers": {
+        "I_total": { "value": 3.0, "unit": "A", "type": "scalar" }
+      },
+      "hints": [
+        "1/R_eq = 1/18 + 1/36 = 3/36 = 1/12",
+        "R_eq = 12 Ω, I = 36/12 = 3 A"
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,142 @@
+Implementation Plan — Circuit Learning Game (Vite + Vanilla + SVG)
+
+1) Tech Stack and Principles
+- Build Tool: Vite (vanilla HTML/CSS/JS)
+- Rendering: DOM + SVG for schematics; optional p5.js for animated effects (lazy-loaded)
+- Data: Bundled JSON challenge packs; progress in IndexedDB via the small `idb` helper
+- Deployment: Static-only (no backend). Include a Service Worker for offline use
+- Dependencies: Minimal runtime deps (only `idb`, optional `p5`). Dev-only: test/lint/format
+- Architecture: Modular, pure solvers, clear boundaries, type-friendly JSDoc for editor intellisense
+
+2) Project Structure (proposed)
+- index.html (Vite entry)
+- src/
+  - main.js (bootstraps app, registers SW)
+  - app/
+    - router.js (simple hash router for views: Practice, Quiz, Mastery)
+    - state/store.js (minimal evented store: topic, difficulty, currentChallengeId, progress)
+    - ui/
+      - components/ (buttons, inputs, cards, toasts, progress bar)
+      - screens/ (Home, TopicSelect, Solve, Review)
+      - diagram/svgDrawer.js (circuit schematic renderer via SVG)
+      - effects/p5Scene.js (optional; dynamic import)
+    - core/
+      - math/complex.js (tiny complex-number utilities for phasors)
+      - units.js (unit prefixes and conversions)
+      - tolerance.js (absolute/relative tolerance and phase wrap)
+      - solvers/
+        - dcSeries.js
+        - dcParallel.js
+        - acImpedance.js (handles R, RC, RL, RLC via series/parallel impedance algebra)
+        - rcRlTransient.js (optional closed-form substitution helpers)
+      - grading/grade.js (compare with tolerances; unit normalization)
+      - generator/
+        - common.js (ranges, seeding, helpers)
+        - dcSeriesGen.js
+        - dcParallelGen.js
+        - acResistiveGen.js
+        - rcRlGen.js
+        - rlcGen.js
+  - data/
+    - challenges/
+      - pack_intro.json
+      - pack_dc.json
+      - pack_ac.json
+  - storage/db.js (IndexedDB wrapper using `idb`)
+  - sw-register.js (service worker registration)
+- public/
+  - sw.js (service worker script; cache strategies, versioned)
+- tests/ (vitest if used)
+
+3) Data Formats
+3.1 Challenge JSON (bundled)
+{
+  "schemaVersion": 1,
+  "topic": "dc_series", // dc_series | dc_parallel | ac_resistive | rc | rl | rlc
+  "seed": 12345, // for reproducibility
+  "items": [
+    {
+      "id": "dcS-001",
+      "title": "Series: find I and V2",
+      "given": {
+        "V_total": { "value": 12, "unit": "V" },
+        "R": [ {"value": 100, "unit": "ohm"}, {"value": 200, "unit": "ohm"} ]
+      },
+      "masked": ["I", "V_2"], // unknowns to solve
+      "meta": { "difficulty": "beginner" }
+    }
+  ]
+}
+
+3.2 Progress Model (IndexedDB)
+- DB name: "circuit-learning"
+- Stores:
+  - progress (key: challengeId, value: { status: "solved"|"attempted", bestTimeMs, attempts, lastAnswer, timestamp })
+  - settings (key: "app", value: { theme, reducedMotion, lastTopic })
+
+4) Solvers (pure, no side effects)
+- dcSeries.js: R_total = ΣR_i, I = V_total / R_total, V_i = I·R_i
+- dcParallel.js: R_total = 1 / Σ(1/R_i), I_total = V / R_total, I_i = V / R_i
+- acImpedance.js: Z_R=R, Z_C=1/(jωC), Z_L=jωL; combine via series/parallel; compute I=V/Z_total; per-branch values
+- rcRlTransient.js (optional): closed-form substitution helpers for RC/RL step responses (no calculus in UI)
+- All solvers accept and return normalized SI units; UI handles display prefixes
+
+5) Generators
+- Deterministic via seeded RNG; reject ill-conditioned cases
+- Tiers: beginner (2–3 comps), intermediate (3–5), advanced (4–6)
+- Output: canonical truth plus display rounding; store exact truth for grading bands
+
+6) Grading
+- Numeric acceptance: |x − truth| ≤ max(eps_abs, eps_rel·|truth|); phase within ±1°
+- Units: allow SI prefixes; normalize before comparison
+- Multi-part challenges require correctness across all masked values
+
+7) UI Flows
+- Home → TopicSelect → Solve → Feedback/Review
+- Solve screen: schematic (SVG), given values table, inputs for unknowns with unit pickers, hint button, submit
+- Feedback: correctness, step breakdown (series/parallel reductions, Ohm’s law, phasor algebra), optional p5 animation
+
+8) SVG and Optional p5
+- Default diagrams drawn with SVG (paths, symbols for R/C/L sources)
+- p5.js loaded via dynamic import only when effects are enabled to keep initial bundle small
+
+9) Offline and Caching
+- Service worker (public/sw.js):
+  - Precache: Vite build assets, index.html, core JSON packs
+  - Runtime: cache-first for assets; network-first with cache fallback for JSON packs
+  - Versioning via CACHE_VERSION; clean old caches on activate
+- Registration in src/sw-register.js, called by main.js
+
+10) Storage via `idb`
+- Wrap common ops: getProgress(challengeId), setProgress(...), getSettings(), setSettings(...)
+- Migrations handled by version bump with upgrade callback
+
+11) Performance and Code Splitting
+- Initial bundle budget ≤ 200KB gzipped
+- Use dynamic imports for p5 and heavy screens (e.g., Review with charts)
+- Use requestIdleCallback for non-critical work (e.g., warm-up next pack)
+
+12) Dev Tooling (minimal)
+- Testing: Vitest (dev-only)
+- Linting/formatting: ESLint + Prettier (dev-only)
+- Scripts:
+  - dev: vite
+  - build: vite build
+  - preview: vite preview --host
+
+13) Windows Notes (PowerShell)
+- Use separate commands in documentation; avoid chaining with &&
+- Example:
+  - npm run dev
+  - npm run build
+
+14) Milestones
+- M1: Vite scaffold, SW skeleton, IndexedDB wrapper, JSON schema + sample packs
+- M2: DC series/parallel solvers + generators + basic Solve UI + grading
+- M3: AC resistive + RC/RL AC; introduce phasor explanations
+- M4: Optional RC/RL step-response; RLC AC; expand gamification
+
+15) Risks and Mitigations
+- Numerical instability near resonance: clamp ranges, surface guidance, add tests
+- Bundle creep: lazy-load p5, prefer custom small utilities over large libs
+- Offline staleness: versioned cache, update prompt when new assets are available

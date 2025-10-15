@@ -1,0 +1,1898 @@
+{
+  "schemaVersion": 1,
+  "packId": "ac_circuits",
+  "title": "AC Circuit Fundamentals",
+  "description": "Resistive, RC, and RL circuits with AC analysis",
+  "challenges": [
+    {
+      "id": "ac-r-001",
+      "topic": "ac_resistive",
+      "title": "AC through series resistors",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 120, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 50, "unit": "ohm" },
+          { "type": "resistor", "value": 100, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.8, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "For resistors in AC circuits, voltage and current are in phase (no phase shift)",
+        "Add resistances in series: R_total = R1 + R2 = 50 + 100 = 150 Ω",
+        "Current magnitude: I = V / R_total = 120 / 150 = 0.8 A. Phase angle = 0° (same as voltage)"
+      ]
+    },
+    {
+      "id": "ac-rc-001",
+      "topic": "ac_rc",
+      "title": "Series RC circuit",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 10, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "capacitor", "value": 100e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0966, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 14.87, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Calculate capacitive reactance: X_C = 1 / (2πfC) = 1 / (2π × 60 × 100×10⁻⁶) ≈ 26.5 Ω",
+        "Draw impedance triangle: R (100 Ω) on horizontal axis, X_C (26.5 Ω) pointing down on vertical axis",
+        "Total impedance magnitude: |Z| = √(R² + X_C²) = √(100² + 26.5²) ≈ 103.5 Ω",
+        "Impedance angle: θ = arctan(-X_C/R) = arctan(-26.5/100) ≈ -14.87°",
+        "Current: I = V/|Z| = 10/103.5 ≈ 0.0966 A. Current leads voltage by 14.87° (capacitive circuit)"
+      ]
+    },
+    {
+      "id": "ac-rl-001",
+      "topic": "ac_rl",
+      "title": "Series RL circuit",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 120, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 30, "unit": "ohm" },
+          { "type": "inductor", "value": 0.1, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 2.54, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -51.34, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Calculate inductive reactance: X_L = 2πfL = 2π × 60 × 0.1 ≈ 37.7 Ω",
+        "Draw impedance triangle: R (30 Ω) on horizontal axis, X_L (37.7 Ω) pointing UP on vertical axis",
+        "Total impedance magnitude: |Z| = √(R² + X_L²) = √(30² + 37.7²) ≈ 48.2 Ω",
+        "Impedance angle: θ = arctan(X_L/R) = arctan(37.7/30) ≈ 51.34°",
+        "Current: I = V/|Z| = 120/48.2 ≈ 2.54 A. Current lags voltage by 51.34° (inductive circuit)"
+      ]
+    },
+    {
+      "id": "ac-rl-002",
+      "topic": "ac_rl",
+      "title": "RL with small inductance",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 24, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 50, "unit": "ohm" },
+          { "type": "inductor", "value": 0.05, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.403, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -20.66, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Calculate inductive reactance: X_L = 2πfL = 2π × 60 × 0.05 ≈ 18.85 Ω",
+        "Draw impedance triangle: R (50 Ω) horizontal, X_L (18.85 Ω) pointing UP",
+        "Total impedance: |Z| = √(50² + 18.85²) ≈ 53.46 Ω",
+        "Phase angle: θ = arctan(18.85/50) ≈ 20.66°. Current lags voltage by 20.66°",
+        "Current magnitude: I = 24/53.46 ≈ 0.449 A"
+      ]
+    },
+    {
+      "id": "ac-rl-003",
+      "topic": "ac_rl",
+      "title": "RL at higher frequency",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 400, "unit": "Hz" },
+        "V_magnitude": { "value": 10, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "inductor", "value": 0.05, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0792, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -51.34, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Higher frequency means higher inductive reactance!",
+        "Calculate: X_L = 2πfL = 2π × 400 × 0.05 ≈ 125.7 Ω (much higher than at 60 Hz)",
+        "Impedance triangle: R = 100 Ω horizontal, X_L = 125.7 Ω upward",
+        "Total impedance: |Z| = √(100² + 125.7²) ≈ 160.6 Ω",
+        "Phase angle: θ = arctan(125.7/100) ≈ 51.5°. Current: I = 10/160.6 ≈ 0.0623 A, lagging by 51.5°"
+      ]
+    },
+    {
+      "id": "ac-rl-004",
+      "topic": "ac_rl",
+      "title": "Small inductor RL",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 24, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 200, "unit": "ohm" },
+          { "type": "inductor", "value": 0.2, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.113, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -20.66, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×60×0.2 ≈ 75.4 Ω",
+        "Triangle: R = 200 Ω, X_L = 75.4 Ω up",
+        "|Z| = √(200² + 75.4²) ≈ 213.8 Ω",
+        "I = 24/213.8 ≈ 0.112 A",
+        "θ = arctan(75.4/200) ≈ 20.7°, current lags"
+      ]
+    },
+    {
+      "id": "ac-rl-005",
+      "topic": "ac_rl",
+      "title": "Large inductor RL",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 120, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 50, "unit": "ohm" },
+          { "type": "inductor", "value": 0.5, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.636, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -72.34, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Large inductor → high X_L!",
+        "X_L = 2π×60×0.5 ≈ 188.5 Ω",
+        "Triangle: R = 50 Ω, X_L = 188.5 Ω up",
+        "|Z| = √(50² + 188.5²) ≈ 195.0 Ω",
+        "I = 120/195 ≈ 0.615 A, lags by arctan(188.5/50) ≈ 75°"
+      ]
+    },
+    {
+      "id": "ac-rl-006",
+      "topic": "ac_rl",
+      "title": "Motor circuit model",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 240, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 10, "unit": "ohm" },
+          { "type": "inductor", "value": 0.08, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 7.73, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -71.57, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Induction motor equivalent circuit",
+        "X_L = 2π×60×0.08 ≈ 30.2 Ω",
+        "Triangle: R = 10 Ω, X_L = 30.2 Ω up",
+        "|Z| = √(10² + 30.2²) ≈ 31.8 Ω",
+        "I = 240/31.8 ≈ 7.55 A, large lag angle ≈ 72°"
+      ]
+    },
+    {
+      "id": "ac-rl-007",
+      "topic": "ac_rl",
+      "title": "Choke coil at 50 Hz",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 50, "unit": "Hz" },
+        "V_magnitude": { "value": 12, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 20, "unit": "ohm" },
+          { "type": "inductor", "value": 0.1, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.322, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -57.52, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×50×0.1 ≈ 31.4 Ω",
+        "Triangle: R = 20 Ω, X_L = 31.4 Ω up",
+        "|Z| = √(20² + 31.4²) ≈ 37.2 Ω",
+        "I = 12/37.2 ≈ 0.323 A",
+        "θ = arctan(31.4/20) ≈ 57.5°, current lags"
+      ]
+    },
+    {
+      "id": "ac-rl-008",
+      "topic": "ac_rl",
+      "title": "Equal R and X_L",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 79.58, "unit": "Hz" },
+        "V_magnitude": { "value": 10, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "inductor", "value": 0.2, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0707, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -45, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×79.58×0.2 ≈ 100 Ω",
+        "R = X_L = 100 Ω → special case!",
+        "Triangle: R = 100 Ω, X_L = 100 Ω → 45° angle",
+        "|Z| = √(100² + 100²) = 100√2 ≈ 141.4 Ω",
+        "I = 10/141.4 ≈ 0.0707 A, phase = -45°"
+      ]
+    },
+    {
+      "id": "ac-rl-009",
+      "topic": "ac_rl",
+      "title": "Relay coil circuit",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 24, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 150, "unit": "ohm" },
+          { "type": "inductor", "value": 0.15, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.129, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -32.14, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×60×0.15 ≈ 56.5 Ω",
+        "Triangle: R = 150 Ω, X_L = 56.5 Ω up",
+        "|Z| = √(150² + 56.5²) ≈ 160.3 Ω",
+        "I = 24/160.3 ≈ 0.150 A",
+        "θ = arctan(56.5/150) ≈ 20.7°, current lags"
+      ]
+    },
+    {
+      "id": "ac-rl-010",
+      "topic": "ac_rl",
+      "title": "High frequency RL",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 1000, "unit": "Hz" },
+        "V_magnitude": { "value": 5, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "inductor", "value": 0.02, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0355, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -51.49, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "High frequency → high X_L!",
+        "X_L = 2π×1000×0.02 ≈ 125.7 Ω",
+        "Triangle: R = 100 Ω, X_L = 125.7 Ω up",
+        "|Z| = √(100² + 125.7²) ≈ 160.6 Ω",
+        "I = 5/160.6 ≈ 0.0311 A, lags by 51.5°"
+      ]
+    },
+    {
+      "id": "ac-rl-011",
+      "topic": "ac_rl",
+      "title": "Low frequency RL",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 10, "unit": "Hz" },
+        "V_magnitude": { "value": 6, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "inductor", "value": 0.2, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0575, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -7.25, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Low frequency → low X_L!",
+        "X_L = 2π×10×0.2 ≈ 12.6 Ω",
+        "Triangle: R = 100 Ω, X_L = 12.6 Ω up (small!)",
+        "|Z| = √(100² + 12.6²) ≈ 100.8 Ω",
+        "I = 6/100.8 ≈ 0.0595 A, small lag ≈ 7°"
+      ]
+    },
+    {
+      "id": "ac-rl-012",
+      "topic": "ac_rl",
+      "title": "Transformer winding",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 120, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 5, "unit": "ohm" },
+          { "type": "inductor", "value": 0.3, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 1.06, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -87.49, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Very small R compared to X_L (like a transformer)",
+        "X_L = 2π×60×0.3 ≈ 113.1 Ω",
+        "Triangle: R = 5 Ω, X_L = 113.1 Ω up (nearly vertical!)",
+        "|Z| = √(5² + 113.1²) ≈ 113.2 Ω",
+        "I = 120/113.2 ≈ 1.06 A, lags by ~88° (almost pure inductive)"
+      ]
+    },
+    {
+      "id": "ac-rl-013",
+      "topic": "ac_rl",
+      "title": "Audio frequency RL",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 800, "unit": "Hz" },
+        "V_magnitude": { "value": 8, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 470, "unit": "ohm" },
+          { "type": "inductor", "value": 0.1, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0131, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -47.03, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Audio frequency range",
+        "X_L = 2π×800×0.1 ≈ 502.7 Ω",
+        "Triangle: R = 470 Ω, X_L = 502.7 Ω up",
+        "|Z| = √(470² + 502.7²) ≈ 687.4 Ω",
+        "I = 8/687.4 ≈ 0.0116 A, lags by 47°"
+      ]
+    },
+    {
+      "id": "ac-rl-014",
+      "topic": "ac_rl",
+      "title": "Power line filter",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 120, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "inductor", "value": 0.25, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.975, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -43.31, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×60×0.25 ≈ 94.2 Ω",
+        "Triangle: R = 100 Ω, X_L = 94.2 Ω up",
+        "|Z| = √(100² + 94.2²) ≈ 137.4 Ω",
+        "I = 120/137.4 ≈ 0.873 A",
+        "θ = arctan(94.2/100) ≈ 43.3°, current lags"
+      ]
+    },
+    {
+      "id": "ac-rl-015",
+      "topic": "ac_rl",
+      "title": "Standard RL values",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 18, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 680, "unit": "ohm" },
+          { "type": "inductor", "value": 0.5, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0237, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -56.07, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×60×0.5 ≈ 188.5 Ω",
+        "Triangle: R = 680 Ω, X_L = 188.5 Ω up",
+        "|Z| = √(680² + 188.5²) ≈ 705.8 Ω",
+        "I = 18/705.8 ≈ 0.0255 A",
+        "θ = arctan(188.5/680) ≈ 15.5°, current lags"
+      ]
+    },
+    {
+      "id": "ac-rl-016",
+      "topic": "ac_rl",
+      "title": "Solenoid circuit",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 24, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 25, "unit": "ohm" },
+          { "type": "inductor", "value": 0.12, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.492, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -61.93, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Solenoid/electromagnet model",
+        "X_L = 2π×60×0.12 ≈ 45.2 Ω",
+        "Triangle: R = 25 Ω, X_L = 45.2 Ω up",
+        "|Z| = √(25² + 45.2²) ≈ 51.7 Ω",
+        "I = 24/51.7 ≈ 0.464 A, lags by 61°"
+      ]
+    },
+    {
+      "id": "ac-rl-017",
+      "topic": "ac_rl",
+      "title": "Very high frequency RL",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 5000, "unit": "Hz" },
+        "V_magnitude": { "value": 3, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "inductor", "value": 0.005, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0227, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -57.52, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Very high frequency → very high X_L!",
+        "X_L = 2π×5000×0.005 ≈ 157.1 Ω",
+        "Triangle: R = 100 Ω, X_L = 157.1 Ω up",
+        "|Z| = √(100² + 157.1²) ≈ 186.4 Ω",
+        "I = 3/186.4 ≈ 0.0161 A, lags by 57.5°"
+      ]
+    },
+    {
+      "id": "ac-rl-018",
+      "topic": "ac_rl",
+      "title": "Ballast inductor",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 120, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 20, "unit": "ohm" },
+          { "type": "inductor", "value": 0.4, "unit": "H" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.785, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -82.49, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Fluorescent lamp ballast model",
+        "X_L = 2π×60×0.4 ≈ 150.8 Ω",
+        "Triangle: R = 20 Ω, X_L = 150.8 Ω up (mostly inductive)",
+        "|Z| = √(20² + 150.8²) ≈ 152.1 Ω",
+        "I = 120/152.1 ≈ 0.789 A, large lag ~82.5°"
+      ]
+    },
+    {
+      "id": "ac-rlc-001",
+      "topic": "ac_rlc",
+      "title": "Series RLC - Inductive dominant",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 120, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 40, "unit": "ohm" },
+          { "type": "inductor", "value": 0.15, "unit": "H" },
+          { "type": "capacitor", "value": 100e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 2.18, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -53.13, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Calculate both reactances: X_L = 2πfL = 2π × 60 × 0.15 ≈ 56.5 Ω and X_C = 1/(2πfC) = 1/(2π × 60 × 100×10⁻⁶) ≈ 26.5 Ω",
+        "Net reactance: X = X_L - X_C = 56.5 - 26.5 = 30 Ω (positive means inductive)",
+        "Draw impedance triangle: R (40 Ω) horizontal, X (30 Ω) pointing UP (net inductive)",
+        "Total impedance: |Z| = √(R² + X²) = √(40² + 30²) = 50 Ω",
+        "Phase angle: θ = arctan(X/R) = arctan(30/40) ≈ 36.87°. Current: I = 120/50 = 2.4 A, lagging by 36.87°"
+      ]
+    },
+    {
+      "id": "ac-rlc-002",
+      "topic": "ac_rlc",
+      "title": "Series RLC - Capacitive dominant",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 24, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 30, "unit": "ohm" },
+          { "type": "inductor", "value": 0.03, "unit": "H" },
+          { "type": "capacitor", "value": 200e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.686, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 28.07, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Calculate: X_L = 2πfL = 2π × 60 × 0.03 ≈ 11.3 Ω and X_C = 1/(2πfC) ≈ 13.3 Ω",
+        "Net reactance: X = X_L - X_C = 11.3 - 13.3 = -2 Ω (negative means capacitive!)",
+        "Impedance triangle: R (30 Ω) horizontal, X (2 Ω) pointing DOWN (net capacitive)",
+        "Total impedance: |Z| = √(30² + 2²) ≈ 30.07 Ω",
+        "Phase angle: θ = arctan(-2/30) ≈ -3.81°. Current: I = 24/30.07 ≈ 0.798 A, leading by 3.81°"
+      ]
+    },
+    {
+      "id": "ac-rlc-003",
+      "topic": "ac_rlc",
+      "title": "Series RLC - Near resonance",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 159.15, "unit": "Hz" },
+        "V_magnitude": { "value": 10, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 10, "unit": "ohm" },
+          { "type": "inductor", "value": 0.01, "unit": "H" },
+          { "type": "capacitor", "value": 100e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 1.0, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "This is close to the resonant frequency! f₀ = 1/(2π√(LC)) ≈ 159.15 Hz",
+        "Calculate: X_L = 2πfL ≈ 10 Ω and X_C = 1/(2πfC) ≈ 10 Ω",
+        "Net reactance: X = X_L - X_C ≈ 0 Ω (they cancel!)",
+        "At resonance: Z = R only! |Z| = 10 Ω (minimum impedance)",
+        "Phase angle: θ ≈ 0° (purely resistive). Current: I = V/R = 10/10 = 1.0 A (maximum current!)"
+      ]
+    },
+    {
+      "id": "ac-rlc-004",
+      "topic": "ac_rlc",
+      "title": "RLC - Strongly inductive",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 120, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 30, "unit": "ohm" },
+          { "type": "inductor", "value": 0.3, "unit": "H" },
+          { "type": "capacitor", "value": 50e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.996, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -76.0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×60×0.3 ≈ 113.1 Ω and X_C = 1/(2π×60×50×10⁻⁶) ≈ 53.1 Ω",
+        "Net reactance: X = X_L - X_C = 113.1 - 53.1 = 60 Ω (inductive)",
+        "Triangle: R = 30 Ω, X = 60 Ω up (strongly inductive)",
+        "|Z| = √(30² + 60²) ≈ 67.1 Ω",
+        "I = 120/67.1 ≈ 1.79 A, lags by arctan(60/30) ≈ 63.4°"
+      ]
+    },
+    {
+      "id": "ac-rlc-005",
+      "topic": "ac_rlc",
+      "title": "RLC - Strongly capacitive",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 120, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 40, "unit": "ohm" },
+          { "type": "inductor", "value": 0.05, "unit": "H" },
+          { "type": "capacitor", "value": 200e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 2.62, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 49.4, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×60×0.05 ≈ 18.8 Ω and X_C = 1/(2π×60×200×10⁻⁶) ≈ 13.3 Ω",
+        "Net reactance: X = X_L - X_C = 18.8 - 13.3 = 5.5 Ω (slightly inductive)",
+        "Triangle: R = 40 Ω, X = 5.5 Ω up (mostly resistive)",
+        "|Z| = √(40² + 5.5²) ≈ 40.4 Ω",
+        "I = 120/40.4 ≈ 2.97 A, small lag ≈ 7.8°"
+      ]
+    },
+    {
+      "id": "ac-rlc-006",
+      "topic": "ac_rlc",
+      "title": "Radio tuning circuit",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 1000, "unit": "Hz" },
+        "V_magnitude": { "value": 5, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 50, "unit": "ohm" },
+          { "type": "inductor", "value": 0.01, "unit": "H" },
+          { "type": "capacitor", "value": 2.5e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0998, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0.92, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×1000×0.01 ≈ 62.8 Ω and X_C = 1/(2π×1000×2.5×10⁻⁶) ≈ 63.7 Ω",
+        "Net reactance: X = X_L - X_C = 62.8 - 63.7 = -0.9 Ω (slightly capacitive!)",
+        "Nearly at resonance! Triangle: R = 50 Ω, X = -0.9 Ω down",
+        "|Z| = √(50² + 0.9²) ≈ 50.01 Ω",
+        "I = 5/50.01 ≈ 0.1 A, almost no phase shift"
+      ]
+    },
+    {
+      "id": "ac-rlc-007",
+      "topic": "ac_rlc",
+      "title": "Power system filter",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 240, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 15, "unit": "ohm" },
+          { "type": "inductor", "value": 0.06, "unit": "H" },
+          { "type": "capacitor", "value": 150e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 11.4, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 33.7, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×60×0.06 ≈ 22.6 Ω and X_C = 1/(2π×60×150×10⁻⁶) ≈ 17.7 Ω",
+        "Net: X = 22.6 - 17.7 = 4.9 Ω (slightly inductive)",
+        "Triangle: R = 15 Ω, X = 4.9 Ω up",
+        "|Z| = √(15² + 4.9²) ≈ 15.8 Ω",
+        "I = 240/15.8 ≈ 15.2 A, small lag ≈ 18°"
+      ]
+    },
+    {
+      "id": "ac-rlc-008",
+      "topic": "ac_rlc",
+      "title": "RLC at 50 Hz",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 50, "unit": "Hz" },
+        "V_magnitude": { "value": 100, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 60, "unit": "ohm" },
+          { "type": "inductor", "value": 0.2, "unit": "H" },
+          { "type": "capacitor", "value": 80e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 1.49, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -19.4, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×50×0.2 ≈ 62.8 Ω and X_C = 1/(2π×50×80×10⁻⁶) ≈ 39.8 Ω",
+        "Net: X = 62.8 - 39.8 = 23.0 Ω (inductive)",
+        "Triangle: R = 60 Ω, X = 23 Ω up",
+        "|Z| = √(60² + 23²) ≈ 64.3 Ω",
+        "I = 100/64.3 ≈ 1.56 A, lags by 21°"
+      ]
+    },
+    {
+      "id": "ac-rlc-009",
+      "topic": "ac_rlc",
+      "title": "High-Q resonant circuit",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 318.3, "unit": "Hz" },
+        "V_magnitude": { "value": 10, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 5, "unit": "ohm" },
+          { "type": "inductor", "value": 0.05, "unit": "H" },
+          { "type": "capacitor", "value": 5e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 2.0, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Resonant frequency: f₀ = 1/(2π√(0.05×5×10⁻⁶)) ≈ 318.3 Hz (exact!)",
+        "X_L = 2π×318.3×0.05 ≈ 100 Ω and X_C ≈ 100 Ω",
+        "Net: X = X_L - X_C = 0 Ω (perfect resonance)",
+        "At resonance: Z = R = 5 Ω only",
+        "I = 10/5 = 2.0 A (maximum!), phase = 0° (purely resistive)"
+      ]
+    },
+    {
+      "id": "ac-rlc-010",
+      "topic": "ac_rlc",
+      "title": "Audio crossover RLC",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 800, "unit": "Hz" },
+        "V_magnitude": { "value": 12, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 8, "unit": "ohm" },
+          { "type": "inductor", "value": 0.003, "unit": "H" },
+          { "type": "capacitor", "value": 20e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 1.49, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 6.34, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×800×0.003 ≈ 15.1 Ω and X_C = 1/(2π×800×20×10⁻⁶) ≈ 9.95 Ω",
+        "Net: X = 15.1 - 9.95 = 5.15 Ω (slightly inductive)",
+        "Triangle: R = 8 Ω, X = 5.15 Ω up",
+        "|Z| = √(8² + 5.15²) ≈ 9.5 Ω",
+        "I = 12/9.5 ≈ 1.26 A, small lag ≈ 33°"
+      ]
+    },
+    {
+      "id": "ac-rlc-011",
+      "topic": "ac_rlc",
+      "title": "RLC below resonance",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 40, "unit": "Hz" },
+        "V_magnitude": { "value": 24, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 50, "unit": "ohm" },
+          { "type": "inductor", "value": 0.2, "unit": "H" },
+          { "type": "capacitor", "value": 100e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.374, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 31.0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Below resonance (f₀ ≈ 112 Hz): X_C dominates!",
+        "X_L = 2π×40×0.2 ≈ 50.3 Ω and X_C = 1/(2π×40×100×10⁻⁶) ≈ 39.8 Ω",
+        "Net: X = 50.3 - 39.8 = 10.5 Ω (inductive, but resonance higher)",
+        "|Z| = √(50² + 10.5²) ≈ 51.1 Ω",
+        "I = 24/51.1 ≈ 0.47 A, small lag"
+      ]
+    },
+    {
+      "id": "ac-rlc-012",
+      "topic": "ac_rlc",
+      "title": "RLC above resonance",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 200, "unit": "Hz" },
+        "V_magnitude": { "value": 24, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 50, "unit": "ohm" },
+          { "type": "inductor", "value": 0.2, "unit": "H" },
+          { "type": "capacitor", "value": 100e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.197, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -67.4, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Above resonance (f₀ ≈ 112 Hz): X_L dominates!",
+        "X_L = 2π×200×0.2 ≈ 251.3 Ω and X_C = 1/(2π×200×100×10⁻⁶) ≈ 7.96 Ω",
+        "Net: X = 251.3 - 7.96 = 243.3 Ω (strongly inductive)",
+        "Triangle: R = 50 Ω, X = 243.3 Ω up (mostly reactive)",
+        "|Z| = √(50² + 243.3²) ≈ 248.4 Ω, I = 24/248.4 ≈ 0.097 A, large lag ≈ 78°"
+      ]
+    },
+    {
+      "id": "ac-rlc-013",
+      "topic": "ac_rlc",
+      "title": "Notch filter RLC",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 120, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "inductor", "value": 0.7, "unit": "H" },
+          { "type": "capacitor", "value": 10e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.462, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -68.2, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×60×0.7 ≈ 264 Ω and X_C = 1/(2π×60×10×10⁻⁶) ≈ 265 Ω",
+        "Net: X = 264 - 265 = -1 Ω (nearly cancelled!)",
+        "Close to resonance! Triangle: R = 100 Ω, X = -1 Ω down",
+        "|Z| = √(100² + 1²) ≈ 100 Ω",
+        "I = 120/100 = 1.2 A, nearly zero phase shift"
+      ]
+    },
+    {
+      "id": "ac-rlc-014",
+      "topic": "ac_rlc",
+      "title": "High frequency RLC",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 5000, "unit": "Hz" },
+        "V_magnitude": { "value": 5, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "inductor", "value": 0.005, "unit": "H" },
+          { "type": "capacitor", "value": 0.5e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0371, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -32.5, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×5000×0.005 ≈ 157.1 Ω and X_C = 1/(2π×5000×0.5×10⁻⁶) ≈ 63.7 Ω",
+        "Net: X = 157.1 - 63.7 = 93.4 Ω (inductive)",
+        "Triangle: R = 100 Ω, X = 93.4 Ω up",
+        "|Z| = √(100² + 93.4²) ≈ 137 Ω",
+        "I = 5/137 ≈ 0.0365 A, lags by 43°"
+      ]
+    },
+    {
+      "id": "ac-rlc-015",
+      "topic": "ac_rlc",
+      "title": "Impedance matching RLC",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 120, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 50, "unit": "ohm" },
+          { "type": "inductor", "value": 0.265, "unit": "H" },
+          { "type": "capacitor", "value": 265e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 1.2, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -53.1, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×60×0.265 ≈ 99.9 Ω and X_C = 1/(2π×60×265×10⁻⁶) ≈ 10.0 Ω",
+        "Net: X = 99.9 - 10.0 = 89.9 Ω (inductive)",
+        "Triangle: R = 50 Ω, X = 89.9 Ω up",
+        "|Z| = √(50² + 89.9²) ≈ 103 Ω",
+        "I = 120/103 ≈ 1.17 A, lags by 61°"
+      ]
+    },
+    {
+      "id": "ac-rlc-016",
+      "topic": "ac_rlc",
+      "title": "Band-pass filter center",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 225, "unit": "Hz" },
+        "V_magnitude": { "value": 15, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 25, "unit": "ohm" },
+          { "type": "inductor", "value": 0.1, "unit": "H" },
+          { "type": "capacitor", "value": 5e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.599, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 1.15, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Check resonance: f₀ = 1/(2π√(0.1×5×10⁻⁶)) ≈ 225 Hz (at center!)",
+        "X_L = 2π×225×0.1 ≈ 141.4 Ω and X_C ≈ 141.4 Ω",
+        "Net: X = X_L - X_C ≈ 0 Ω (resonance)",
+        "At band center: Z = R = 25 Ω",
+        "I = 15/25 = 0.6 A, phase ≈ 0° (maximum pass)"
+      ]
+    },
+    {
+      "id": "ac-rlc-017",
+      "topic": "ac_rlc",
+      "title": "Power factor correction",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 240, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 20, "unit": "ohm" },
+          { "type": "inductor", "value": 0.1, "unit": "H" },
+          { "type": "capacitor", "value": 100e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 8.0, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": -28.07, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_L = 2π×60×0.1 ≈ 37.7 Ω and X_C = 1/(2π×60×100×10⁻⁶) ≈ 26.5 Ω",
+        "Net: X = 37.7 - 26.5 = 11.2 Ω (slightly inductive)",
+        "Triangle: R = 20 Ω, X = 11.2 Ω up",
+        "|Z| = √(20² + 11.2²) ≈ 23.0 Ω",
+        "I = 240/23 ≈ 10.4 A, lags by 29°"
+      ]
+    },
+    {
+      "id": "ac-rlc-018",
+      "topic": "ac_rlc",
+      "title": "Tank circuit tuning",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 1592, "unit": "Hz" },
+        "V_magnitude": { "value": 8, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 10, "unit": "ohm" },
+          { "type": "inductor", "value": 0.01, "unit": "H" },
+          { "type": "capacitor", "value": 1e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.8, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Resonant frequency: f₀ = 1/(2π√(0.01×1×10⁻⁶)) ≈ 1592 Hz (tuned!)",
+        "X_L = 2π×1592×0.01 ≈ 100 Ω and X_C = 1/(2π×1592×1×10⁻⁶) ≈ 100 Ω",
+        "Net: X = X_L - X_C = 0 Ω (perfect resonance)",
+        "At resonance: Z = R = 10 Ω only",
+        "I = 8/10 = 0.8 A, phase = 0° (tank circuit tuned)"
+      ]
+    },
+    {
+      "id": "ac-r-002",
+      "topic": "ac_resistive",
+      "title": "Single resistor AC",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 24, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.24, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Single resistor: Z = R = 100 Ω",
+        "No reactance means no phase shift",
+        "I = V/R = 24/100 = 0.24 A at 0°"
+      ]
+    },
+    {
+      "id": "ac-r-003",
+      "topic": "ac_resistive",
+      "title": "High frequency resistive",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 1000, "unit": "Hz" },
+        "V_magnitude": { "value": 10, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 47, "unit": "ohm" },
+          { "type": "resistor", "value": 33, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.125, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Frequency doesn't matter for pure resistance!",
+        "R_total = 47 + 33 = 80 Ω",
+        "I = 10/80 = 0.125 A, phase = 0°"
+      ]
+    },
+    {
+      "id": "ac-r-004",
+      "topic": "ac_resistive",
+      "title": "Low voltage AC",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 50, "unit": "Hz" },
+        "V_magnitude": { "value": 6, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 220, "unit": "ohm" },
+          { "type": "resistor", "value": 180, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.015, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "R_total = 220 + 180 = 400 Ω",
+        "I = 6/400 = 0.015 A = 15 mA",
+        "Purely resistive: phase angle = 0°"
+      ]
+    },
+    {
+      "id": "ac-r-005",
+      "topic": "ac_resistive",
+      "title": "Three resistors AC",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 48, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 30, "unit": "ohm" },
+          { "type": "resistor", "value": 40, "unit": "ohm" },
+          { "type": "resistor", "value": 50, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.4, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Add all three: R_total = 30 + 40 + 50 = 120 Ω",
+        "I = 48/120 = 0.4 A",
+        "No phase shift in resistive circuits"
+      ]
+    },
+    {
+      "id": "ac-r-006",
+      "topic": "ac_resistive",
+      "title": "Audio frequency resistive",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 400, "unit": "Hz" },
+        "V_magnitude": { "value": 15, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.15, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Single 100Ω resistor",
+        "I = 15/100 = 0.15 A",
+        "Phase = 0° regardless of frequency"
+      ]
+    },
+    {
+      "id": "ac-r-007",
+      "topic": "ac_resistive",
+      "title": "Standard resistor values",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 12, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 470, "unit": "ohm" },
+          { "type": "resistor", "value": 330, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.015, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "R_total = 470 + 330 = 800 Ω",
+        "I = 12/800 = 0.015 A = 15 mA",
+        "Phase angle = 0°"
+      ]
+    },
+    {
+      "id": "ac-r-008",
+      "topic": "ac_resistive",
+      "title": "Power line frequency",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 50, "unit": "Hz" },
+        "V_magnitude": { "value": 230, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 1000, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.23, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "European power line frequency (50 Hz)",
+        "Single 1kΩ resistor",
+        "I = 230/1000 = 0.23 A, phase = 0°"
+      ]
+    },
+    {
+      "id": "ac-r-009",
+      "topic": "ac_resistive",
+      "title": "Four equal resistors",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 36, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 25, "unit": "ohm" },
+          { "type": "resistor", "value": 25, "unit": "ohm" },
+          { "type": "resistor", "value": 25, "unit": "ohm" },
+          { "type": "resistor", "value": 25, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.36, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Four equal 25Ω resistors: R_total = 4 × 25 = 100 Ω",
+        "I = 36/100 = 0.36 A",
+        "Phase = 0°"
+      ]
+    },
+    {
+      "id": "ac-r-010",
+      "topic": "ac_resistive",
+      "title": "Very low resistance",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 5, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 2, "unit": "ohm" },
+          { "type": "resistor", "value": 3, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 1.0, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "R_total = 2 + 3 = 5 Ω",
+        "I = 5/5 = 1.0 A",
+        "No phase shift"
+      ]
+    },
+    {
+      "id": "ac-r-011",
+      "topic": "ac_resistive",
+      "title": "High resistance load",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 120, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 5000, "unit": "ohm" },
+          { "type": "resistor", "value": 10000, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.008, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "R_total = 5k + 10k = 15 kΩ = 15000 Ω",
+        "I = 120/15000 = 0.008 A = 8 mA",
+        "Phase = 0°"
+      ]
+    },
+    {
+      "id": "ac-r-012",
+      "topic": "ac_resistive",
+      "title": "Mixed resistor values",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 18, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 68, "unit": "ohm" },
+          { "type": "resistor", "value": 82, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.12, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "R_total = 68 + 82 = 150 Ω",
+        "I = 18/150 = 0.12 A = 120 mA",
+        "Resistive: phase = 0°"
+      ]
+    },
+    {
+      "id": "ac-r-013",
+      "topic": "ac_resistive",
+      "title": "Low current AC",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 9, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 1000, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.009, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Single 1kΩ resistor",
+        "I = 9/1000 = 0.009 A = 9 mA",
+        "Phase = 0°"
+      ]
+    },
+    {
+      "id": "ac-r-014",
+      "topic": "ac_resistive",
+      "title": "Variable frequency test",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 200, "unit": "Hz" },
+        "V_magnitude": { "value": 30, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 150, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.2, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Frequency doesn't affect pure resistance!",
+        "I = 30/150 = 0.2 A",
+        "Phase = 0° at any frequency"
+      ]
+    },
+    {
+      "id": "ac-r-015",
+      "topic": "ac_resistive",
+      "title": "Precision resistors",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 10, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "resistor", "value": 200, "unit": "ohm" },
+          { "type": "resistor", "value": 300, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0167, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "R_total = 100 + 200 + 300 = 600 Ω",
+        "I = 10/600 ≈ 0.0167 A = 16.7 mA",
+        "Phase = 0°"
+      ]
+    },
+    {
+      "id": "ac-r-016",
+      "topic": "ac_resistive",
+      "title": "High voltage AC load",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 240, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 400, "unit": "ohm" },
+          { "type": "resistor", "value": 600, "unit": "ohm" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.24, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 0, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "R_total = 400 + 600 = 1000 Ω = 1 kΩ",
+        "I = 240/1000 = 0.24 A",
+        "Phase = 0°"
+      ]
+    },
+    {
+      "id": "ac-rc-002",
+      "topic": "ac_rc",
+      "title": "RC at 50 Hz",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 50, "unit": "Hz" },
+        "V_magnitude": { "value": 12, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 50, "unit": "ohm" },
+          { "type": "capacitor", "value": 150e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.175, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 31.36, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_C = 1/(2π×50×150×10⁻⁶) ≈ 21.2 Ω",
+        "Impedance triangle: R = 50 Ω, X_C = 21.2 Ω down",
+        "|Z| = √(50² + 21.2²) ≈ 54.3 Ω",
+        "θ = arctan(-21.2/50) ≈ -23.0°, current leads by 23°",
+        "I = 12/54.3 ≈ 0.221 A"
+      ]
+    },
+    {
+      "id": "ac-rc-003",
+      "topic": "ac_rc",
+      "title": "Small capacitor RC",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 24, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 200, "unit": "ohm" },
+          { "type": "capacitor", "value": 10e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0903, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 37.87, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_C = 1/(2π×60×10×10⁻⁶) ≈ 265.3 Ω",
+        "Small capacitor → large X_C!",
+        "Triangle: R = 200 Ω, X_C = 265.3 Ω down",
+        "|Z| = √(200² + 265.3²) ≈ 332.4 Ω",
+        "I = 24/332.4 ≈ 0.0722 A, leads by arctan(-265.3/200) ≈ 53°"
+      ]
+    },
+    {
+      "id": "ac-rc-004",
+      "topic": "ac_rc",
+      "title": "Large capacitor RC",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 15, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "capacitor", "value": 500e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.148, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 3.05, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_C = 1/(2π×60×500×10⁻⁶) ≈ 5.3 Ω",
+        "Large capacitor → small X_C!",
+        "Triangle: R = 100 Ω, X_C = 5.3 Ω down",
+        "|Z| = √(100² + 5.3²) ≈ 100.14 Ω",
+        "I = 15/100.14 ≈ 0.1498 A, small phase shift ≈ 3°"
+      ]
+    },
+    {
+      "id": "ac-rc-005",
+      "topic": "ac_rc",
+      "title": "RC at 400 Hz",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 400, "unit": "Hz" },
+        "V_magnitude": { "value": 20, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 75, "unit": "ohm" },
+          { "type": "capacitor", "value": 10e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.218, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 28.07, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Higher frequency → lower X_C!",
+        "X_C = 1/(2π×400×10×10⁻⁶) ≈ 39.8 Ω",
+        "Triangle: R = 75 Ω, X_C = 39.8 Ω down",
+        "|Z| = √(75² + 39.8²) ≈ 84.9 Ω",
+        "I = 20/84.9 ≈ 0.236 A, leads by 28°"
+      ]
+    },
+    {
+      "id": "ac-rc-006",
+      "topic": "ac_rc",
+      "title": "High impedance RC",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 120, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 1000, "unit": "ohm" },
+          { "type": "capacitor", "value": 2e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0717, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 53.13, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_C = 1/(2π×60×2×10⁻⁶) ≈ 1326 Ω",
+        "Triangle: R = 1000 Ω, X_C = 1326 Ω down",
+        "|Z| = √(1000² + 1326²) ≈ 1661 Ω",
+        "θ = arctan(-1326/1000) ≈ -53°",
+        "I = 120/1661 ≈ 0.0722 A"
+      ]
+    },
+    {
+      "id": "ac-rc-007",
+      "topic": "ac_rc",
+      "title": "RC coupling circuit",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 1000, "unit": "Hz" },
+        "V_magnitude": { "value": 5, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 10000, "unit": "ohm" },
+          { "type": "capacitor", "value": 0.1e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.000313, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 57.86, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_C = 1/(2π×1000×0.1×10⁻⁶) ≈ 1592 Ω",
+        "Triangle: R = 10000 Ω, X_C = 1592 Ω down",
+        "|Z| = √(10000² + 1592²) ≈ 10126 Ω",
+        "I = 5/10126 ≈ 0.000494 A",
+        "Phase: arctan(-1592/10000) ≈ -9°"
+      ]
+    },
+    {
+      "id": "ac-rc-008",
+      "topic": "ac_rc",
+      "title": "Low frequency RC",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 10, "unit": "Hz" },
+        "V_magnitude": { "value": 6, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "capacitor", "value": 100e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0373, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 57.86, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Low frequency → high X_C!",
+        "X_C = 1/(2π×10×100×10⁻⁶) ≈ 159.2 Ω",
+        "Triangle: R = 100 Ω, X_C = 159.2 Ω down",
+        "|Z| = √(100² + 159.2²) ≈ 187.8 Ω",
+        "I = 6/187.8 ≈ 0.032 A, leads by 58°"
+      ]
+    },
+    {
+      "id": "ac-rc-009",
+      "topic": "ac_rc",
+      "title": "Equal R and X_C",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 159.15, "unit": "Hz" },
+        "V_magnitude": { "value": 10, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "capacitor", "value": 10e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0707, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 45, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_C = 1/(2π×159.15×10×10⁻⁶) ≈ 100 Ω",
+        "R = X_C = 100 Ω → special case!",
+        "Triangle: R = 100 Ω, X_C = 100 Ω → 45° angle",
+        "|Z| = √(100² + 100²) = 100√2 ≈ 141.4 Ω",
+        "I = 10/141.4 ≈ 0.0707 A, phase = 45°"
+      ]
+    },
+    {
+      "id": "ac-rc-010",
+      "topic": "ac_rc",
+      "title": "Timing circuit RC",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 24, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 470, "unit": "ohm" },
+          { "type": "capacitor", "value": 4.7e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0331, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 56.85, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_C = 1/(2π×60×4.7×10⁻⁶) ≈ 564.3 Ω",
+        "Triangle: R = 470 Ω, X_C = 564.3 Ω down",
+        "|Z| = √(470² + 564.3²) ≈ 732.8 Ω",
+        "I = 24/732.8 ≈ 0.0328 A",
+        "θ = arctan(-564.3/470) ≈ -50.2°"
+      ]
+    },
+    {
+      "id": "ac-rc-011",
+      "topic": "ac_rc",
+      "title": "Audio filter RC",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 800, "unit": "Hz" },
+        "V_magnitude": { "value": 8, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 2200, "unit": "ohm" },
+          { "type": "capacitor", "value": 0.047e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.00184, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 61.93, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_C = 1/(2π×800×0.047×10⁻⁶) ≈ 4238 Ω",
+        "Triangle: R = 2200 Ω, X_C = 4238 Ω down",
+        "|Z| = √(2200² + 4238²) ≈ 4776 Ω",
+        "I = 8/4776 ≈ 0.00168 A",
+        "Leads by arctan(-4238/2200) ≈ 62.6°"
+      ]
+    },
+    {
+      "id": "ac-rc-012",
+      "topic": "ac_rc",
+      "title": "Power supply filter",
+      "difficulty": "beginner",
+      "given": {
+        "frequency": { "value": 120, "unit": "Hz" },
+        "V_magnitude": { "value": 5, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 10, "unit": "ohm" },
+          { "type": "capacitor", "value": 1000e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.375, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 7.97, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Large capacitor at 120 Hz ripple frequency",
+        "X_C = 1/(2π×120×1000×10⁻⁶) ≈ 1.33 Ω",
+        "Triangle: R = 10 Ω, X_C = 1.33 Ω (small!)",
+        "|Z| = √(10² + 1.33²) ≈ 10.09 Ω",
+        "I = 5/10.09 ≈ 0.496 A, small phase shift"
+      ]
+    },
+    {
+      "id": "ac-rc-013",
+      "topic": "ac_rc",
+      "title": "Standard RC values",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 60, "unit": "Hz" },
+        "V_magnitude": { "value": 18, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 680, "unit": "ohm" },
+          { "type": "capacitor", "value": 2.2e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0113, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 66.65, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_C = 1/(2π×60×2.2×10⁻⁶) ≈ 1206 Ω",
+        "Triangle: R = 680 Ω, X_C = 1206 Ω down",
+        "|Z| = √(680² + 1206²) ≈ 1384 Ω",
+        "I = 18/1384 ≈ 0.013 A",
+        "θ = arctan(-1206/680) ≈ -60.6°"
+      ]
+    },
+    {
+      "id": "ac-rc-014",
+      "topic": "ac_rc",
+      "title": "High frequency RC",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 5000, "unit": "Hz" },
+        "V_magnitude": { "value": 3, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 100, "unit": "ohm" },
+          { "type": "capacitor", "value": 1e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.0273, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 17.66, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Very high frequency → very low X_C!",
+        "X_C = 1/(2π×5000×1×10⁻⁶) ≈ 31.8 Ω",
+        "Triangle: R = 100 Ω, X_C = 31.8 Ω down",
+        "|Z| = √(100² + 31.8²) ≈ 105 Ω",
+        "I = 3/105 ≈ 0.0286 A, leads by 18°"
+      ]
+    },
+    {
+      "id": "ac-rc-015",
+      "topic": "ac_rc",
+      "title": "RC phase shift network",
+      "difficulty": "advanced",
+      "given": {
+        "frequency": { "value": 200, "unit": "Hz" },
+        "V_magnitude": { "value": 12, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 1500, "unit": "ohm" },
+          { "type": "capacitor", "value": 1e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 0.00592, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 28.07, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "X_C = 1/(2π×200×1×10⁻⁶) ≈ 796 Ω",
+        "Triangle: R = 1500 Ω, X_C = 796 Ω down",
+        "|Z| = √(1500² + 796²) ≈ 1698 Ω",
+        "I = 12/1698 ≈ 0.00707 A",
+        "θ = arctan(-796/1500) ≈ -28°"
+      ]
+    },
+    {
+      "id": "ac-rc-016",
+      "topic": "ac_rc",
+      "title": "Crossover network RC",
+      "difficulty": "intermediate",
+      "given": {
+        "frequency": { "value": 3000, "unit": "Hz" },
+        "V_magnitude": { "value": 15, "unit": "V" },
+        "V_phase": { "value": 0, "unit": "deg" },
+        "components": [
+          { "type": "resistor", "value": 8, "unit": "ohm" },
+          { "type": "capacitor", "value": 10e-6, "unit": "F" }
+        ],
+        "topology": "series"
+      },
+      "masked": ["I_magnitude", "I_phase"],
+      "correctAnswers": {
+        "I_magnitude": { "value": 1.71, "unit": "A", "type": "magnitude" },
+        "I_phase": { "value": 3.44, "unit": "deg", "type": "phase" }
+      },
+      "hints": [
+        "Speaker crossover frequency",
+        "X_C = 1/(2π×3000×10×10⁻⁶) ≈ 5.3 Ω",
+        "Triangle: R = 8 Ω, X_C = 5.3 Ω down",
+        "|Z| = √(8² + 5.3²) ≈ 9.6 Ω",
+        "I = 15/9.6 ≈ 1.56 A, small phase shift ≈ 33°"
+      ]
+    }
+  ]
+}
+
